@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <!-- Écran de boot -->
@@ -20,6 +20,7 @@
 
   <div class="scanlines" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-label mono" id="cursor-label" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="nav">
@@ -93,6 +94,12 @@
     <!-- PROJETS -->
     <section id="projects" class="section">
       <h2 class="section__title"><span class="section__num">02</span><span data-i18n="projects.title">Quêtes accomplies</span></h2>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>PLAY</span><span class="marquee__star">✦</span><span>BUILD</span><span class="marquee__star">✦</span><span>CODE</span><span class="marquee__star">✦</span><span>SHIP</span><span class="marquee__star">✦</span>
+          <span>PLAY</span><span class="marquee__star">✦</span><span>BUILD</span><span class="marquee__star">✦</span><span>CODE</span><span class="marquee__star">✦</span><span>SHIP</span><span class="marquee__star">✦</span>
+        </div>
+      </div>
       <div class="filters" role="tablist">
         <button class="filter is-active" data-filter="all" data-i18n="projects.all">Tout</button>
         <button class="filter" data-filter="game" data-i18n="projects.game">Jeux</button>
@@ -162,6 +169,7 @@
 
   <div class="toast mono" id="toast" role="status"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="covers.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

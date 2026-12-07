@@ -12,7 +12,7 @@
 const PROJECTS = [
   {
     repo: "CodeZero", cat: "web", icon: "🤖", tags: ["HTML / CSS", "JavaScript", "Pyodide"],
-    featured: true, private: true, demo: "https://codezero-bk5f.netlify.app",
+    featured: true, private: true, demo: "https://codezero-bk5f.netlify.app", cover: { img: "assets/projets/codezero.jpg" },
     title: { fr: "CodeZéro", en: "CodeZéro" },
     desc: {
       fr: "Site ludique pour apprendre à coder depuis zéro (HTML/CSS, JavaScript, Python). Bip le robot explique tout simplement, puis on réussit des missions dans un éditeur intégré : Python tourne dans le navigateur, erreurs traduites en français simple, XP, niveaux et badges.",
@@ -21,7 +21,7 @@ const PROJECTS = [
   },
   {
     repo: "Salle-de-jeux", cat: "game", icon: "🕹️", tags: ["JavaScript", "Canvas", "Web Audio"],
-    featured: true,
+    featured: true, cover: { img: "assets/projets/salle-de-jeux.jpg" },
     title: { fr: "Salle de jeux", en: "Game Room" },
     desc: {
       fr: "Plateforme de 6 mini-jeux originaux jouables dans le navigateur (serpent, casse-briques, mémoire, morpion avec IA minimax…). JS pur, sons générés, records sauvegardés, jouable sur mobile.",
@@ -29,7 +29,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "ploe-games", cat: "game", icon: "🎮", tags: ["Lua"],
+    repo: "ploe-games", cat: "game", icon: "🎮", tags: ["Lua"], cover: { scene: "blocks" },
     title: { fr: "Ploe Games", en: "Ploe Games" },
     desc: {
       fr: "Mes jeux développés en Lua : prototypes, mécaniques de gameplay et expérimentations.",
@@ -37,7 +37,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "PyGame-", cat: "game", icon: "👾", tags: ["Python", "Pygame"],
+    repo: "PyGame-", cat: "game", icon: "👾", tags: ["Python", "Pygame"], cover: { scene: "invaders" },
     title: { fr: "Jeu Pygame", en: "Pygame Game" },
     desc: {
       fr: "Création d'un jeu vidéo en Python avec Pygame : boucle de jeu, sprites et collisions.",
@@ -45,7 +45,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "tpgameprog", cat: "game", icon: "🏃", tags: ["C#", "3D"],
+    repo: "tpgameprog", cat: "game", icon: "🏃", tags: ["C#", "3D"], cover: { scene: "runner" },
     title: { fr: "InfiniteRunner3D", en: "InfiniteRunner3D" },
     desc: {
       fr: "Un runner infini en 3D développé en C# : cours, esquive les obstacles et va le plus loin possible.",
@@ -53,7 +53,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "Festiplan", cat: "web", icon: "🎪", tags: ["Python"],
+    repo: "Festiplan", cat: "web", icon: "🎪", tags: ["Python"], cover: { scene: "calendar" },
     title: { fr: "Festiplan", en: "Festiplan" },
     desc: {
       fr: "Application de planification de festivals développée en Python.",
@@ -61,7 +61,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "Olympique", cat: "web", icon: "🏅", tags: ["JavaScript"],
+    repo: "Olympique", cat: "web", icon: "🏅", tags: ["JavaScript"], cover: { scene: "track" },
     title: { fr: "Olympique", en: "Olympique" },
     desc: {
       fr: "Projet web en JavaScript autour des Jeux Olympiques.",
@@ -69,7 +69,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "Groupie-traker", cat: "web", icon: "🎸", tags: ["Web", "API"],
+    repo: "Groupie-traker", cat: "web", icon: "🎸", tags: ["Web", "API"], cover: { scene: "vinyl" },
     title: { fr: "Groupie Tracker", en: "Groupie Tracker" },
     desc: {
       fr: "Site qui récupère et affiche les infos d'artistes et de concerts depuis une API.",
@@ -77,7 +77,7 @@ const PROJECTS = [
     }
   },
   {
-    repo: "generateurdemusique", cat: "soft", icon: "🎵", tags: ["C++"],
+    repo: "generateurdemusique", cat: "soft", icon: "🎵", tags: ["C++"], cover: { scene: "equalizer" },
     title: { fr: "Générateur de musique", en: "Music Generator" },
     desc: {
       fr: "Générateur de musique procédurale écrit en C++.",
@@ -108,6 +108,7 @@ const I18N = {
     "projects.all": "Tout", "projects.game": "Jeux", "projects.web": "Web", "projects.soft": "Logiciel & Infra",
     "projects.more": "Tous mes repos sur GitHub →", "projects.view": "Voir le code →",
     "projects.demo": "Voir le site ↗", "projects.featured": "★ À la une",
+    "projects.shot": "Capture d'écran de", "cursor.demo": "Voir le site", "cursor.code": "Voir le code",
     "cat.game": "Jeu", "cat.web": "Web", "cat.soft": "Logiciel",
     "skills.title": "Arbre de compétences",
     "skills.lang": "// Langages", "skills.tools": "// Outils & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
@@ -139,6 +140,7 @@ const I18N = {
     "projects.all": "All", "projects.game": "Games", "projects.web": "Web", "projects.soft": "Software & Infra",
     "projects.more": "All my repos on GitHub →", "projects.view": "View code →",
     "projects.demo": "Live site ↗", "projects.featured": "★ Featured",
+    "projects.shot": "Screenshot of", "cursor.demo": "Live site", "cursor.code": "View code",
     "cat.game": "Game", "cat.web": "Web", "cat.soft": "Software",
     "skills.title": "Skill tree",
     "skills.lang": "// Languages", "skills.tools": "// Tools & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
@@ -168,24 +170,39 @@ let lang = store.get("lang") || ((navigator.language || "fr").startsWith("fr") ?
 // ---------- Projets ----------
 function renderProjects() {
   const t = I18N[lang];
-  $("#projects-grid").innerHTML = PROJECTS.map(p => `
-    <article class="project reveal${p.featured ? " project--featured" : ""}" data-cat="${p.cat}">
-      <div class="project__head">
-        <span class="project__cat">${t["cat." + p.cat]}</span>
-        ${p.featured ? `<span class="project__badge">${t["projects.featured"]}</span>` : ""}
-        <span class="project__icon" aria-hidden="true">${p.icon}</span>
+  $("#projects-grid").innerHTML = PROJECTS.map((p, i) => {
+    const code = p.private ? "" : `https://github.com/${GITHUB_USER}/${p.repo}`;
+    const lien = p.demo || code; // où mène un clic sur le visuel
+    const visuel = p.cover?.img
+      ? `<img src="${p.cover.img}" alt="${t["projects.shot"]} ${p.title[lang]}" loading="lazy" decoding="async" />`
+      : `<canvas class="cover-canvas" data-scene="${p.cover?.scene || ""}" aria-hidden="true"></canvas>`;
+    const num = String(i + 1).padStart(2, "0");
+    const cover = lien
+      ? `<a class="project__cover" href="${lien}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cursor="${p.demo ? t["cursor.demo"] : t["cursor.code"]}">${visuel}<span class="project__num">${num}</span></a>`
+      : `<div class="project__cover">${visuel}<span class="project__num">${num}</span></div>`;
+    return `
+    <article class="project reveal${p.featured ? " project--featured" : ""}" data-cat="${p.cat}" style="--i:${i % 3}">
+      ${cover}
+      <div class="project__body">
+        <div class="project__head">
+          <span class="project__cat">${t["cat." + p.cat]}</span>
+          ${p.featured ? `<span class="project__badge">${t["projects.featured"]}</span>` : ""}
+          <span class="project__icon" aria-hidden="true">${p.icon}</span>
+        </div>
+        <h3>${p.title[lang]}</h3>
+        <p>${p.desc[lang]}</p>
+        <div class="project__tags">${p.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
+        <div class="project__links">
+          ${p.demo ? `<a class="project__link project__link--demo" href="${p.demo}" target="_blank" rel="noopener">${t["projects.demo"]}</a>` : ""}
+          ${code ? `<a class="project__link" href="${code}" target="_blank" rel="noopener">${t["projects.view"]}</a>` : ""}
+        </div>
       </div>
-      <h3>${p.title[lang]}</h3>
-      <p>${p.desc[lang]}</p>
-      <div class="project__tags">${p.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
-      <div class="project__links">
-        ${p.demo ? `<a class="project__link project__link--demo" href="${p.demo}" target="_blank" rel="noopener">${t["projects.demo"]}</a>` : ""}
-        ${p.private ? "" : `<a class="project__link" href="https://github.com/${GITHUB_USER}/${p.repo}" target="_blank" rel="noopener">${t["projects.view"]}</a>`}
-      </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
   applyFilter(currentFilter);
   observeReveals();
   bindTilt();
+  if (window.mountCovers) window.mountCovers($("#projects-grid"));
 }
 
 let currentFilter = "all";
@@ -204,7 +221,8 @@ function bindTilt() {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      const k = card.classList.contains("project--featured") ? 3 : 8; // les grandes cartes bougent moins
+      card.style.transform = `perspective(1000px) rotateY(${x * k}deg) rotateX(${-y * k}deg) translateY(-4px)`;
     });
     card.addEventListener("mouseleave", () => { card.style.transform = ""; });
   });
@@ -276,6 +294,31 @@ const glow = $(".cursor-glow");
 window.addEventListener("pointermove", e => {
   glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
 }, { passive: true });
+
+// ---------- Curseur "VOIR" sur les visuels des projets ----------
+const cursorLabel = $("#cursor-label");
+if (cursorLabel && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
+  let cible = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
+  window.addEventListener("pointermove", e => { cible = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  (function suivre() {
+    pos.x += (cible.x - pos.x) * 0.2;
+    pos.y += (cible.y - pos.y) * 0.2;
+    cursorLabel.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+    requestAnimationFrame(suivre);
+  })();
+  const grille = $("#projects-grid");
+  grille.addEventListener("pointerover", e => {
+    const c = e.target.closest(".project__cover[data-cursor]");
+    if (!c) return;
+    cursorLabel.textContent = c.dataset.cursor;
+    cursorLabel.style.setProperty("--accent", getComputedStyle(c).getPropertyValue("--accent"));
+    cursorLabel.classList.add("is-on");
+  });
+  grille.addEventListener("pointerout", e => {
+    const c = e.target.closest(".project__cover");
+    if (c && !c.contains(e.relatedTarget)) cursorLabel.classList.remove("is-on");
+  });
+}
 
 // ---------- Konami code (easter egg gaming) ----------
 const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
