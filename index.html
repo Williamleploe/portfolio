@@ -10,13 +10,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- Écran de boot -->
   <div id="boot" aria-hidden="true">
     <pre id="boot-log"></pre>
   </div>
+
+  <canvas id="bg-rain" aria-hidden="true"></canvas>
+
+  <!-- Barres latérales façon HUD (grands écrans) -->
+  <aside class="hud hud--gauche" aria-hidden="true">
+    <div class="hud__barre"><i id="hud-progress"></i></div>
+    <a href="#hero" class="hud__lien" tabindex="-1"><span>00</span><b>Start</b></a>
+    <a href="#about" class="hud__lien" tabindex="-1"><span>01</span><b data-i18n="nav.about">Profil</b></a>
+    <a href="#projects" class="hud__lien" tabindex="-1"><span>02</span><b data-i18n="nav.projects">Projets</b></a>
+    <a href="#skills" class="hud__lien" tabindex="-1"><span>03</span><b data-i18n="nav.skills">Skills</b></a>
+    <a href="#contact" class="hud__lien" tabindex="-1"><span>04</span><b data-i18n="nav.contact">Contact</b></a>
+  </aside>
+  <aside class="hud hud--droite mono" aria-hidden="true">
+    <span class="hud__statut"><span class="blink">●</span> SYS.ONLINE</span>
+    <span class="hud__vertical">PLOE.SYS // PORTFOLIO // DEV &amp; GAMES</span>
+    <span class="hud__info"><small>TIME</small><strong id="hud-heure">--:--:--</strong></span>
+    <span class="hud__info"><small>SCROLL</small><strong id="hud-scroll">000%</strong></span>
+  </aside>
 
   <div class="scanlines" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
@@ -169,7 +187,8 @@
 
   <div class="toast mono" id="toast" role="status"></div>
 
-  <script src="covers.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="bg.js?v=5"></script>
+  <script src="covers.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -69,6 +69,39 @@ a { color: inherit; text-decoration: none; }
   transition: opacity .3s;
 }
 
+/* ---------- Fond animé (pluie de code sur les côtés) ---------- */
+#bg-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ---------- Barres latérales HUD (grands écrans) ---------- */
+.hud { display: none; }
+@media (min-width: 1480px) {
+  .hud {
+    position: fixed; top: 50%; z-index: 50; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 22px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  }
+  .hud--gauche { left: 34px; padding-left: 18px; }
+  .hud--droite { right: 34px; align-items: center; text-align: center; }
+
+  .hud__barre { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .hud__barre i {
+    position: absolute; left: 0; top: 0; width: 100%; height: 0;
+    background: linear-gradient(var(--cyan), var(--magenta)); box-shadow: var(--glow-c);
+  }
+  .hud__lien { display: flex; align-items: baseline; gap: 10px; transition: color .25s, transform .25s; }
+  .hud__lien span { color: var(--magenta); opacity: .6; }
+  .hud__lien b { font-weight: 400; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+  .hud:hover .hud__lien b, .hud__lien.is-active b { opacity: 1; transform: none; }
+  .hud__lien:hover, .hud__lien.is-active { color: var(--cyan); text-shadow: var(--glow-c); }
+  .hud__lien.is-active span { opacity: 1; text-shadow: var(--glow-m); }
+
+  .hud__statut { color: #3bff8a; text-shadow: 0 0 8px rgba(59, 255, 138, .6); }
+  .hud__vertical { writing-mode: vertical-rl; letter-spacing: 4px; opacity: .55; }
+  .hud__info { display: flex; flex-direction: column; gap: 4px; }
+  .hud__info small { font-size: 9px; opacity: .6; }
+  .hud__info strong { color: var(--cyan); font-weight: 600; text-shadow: var(--glow-c); }
+}
+
 /* ---------- Nav ---------- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;

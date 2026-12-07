@@ -273,10 +273,27 @@ $$(".about__card, .about__text, .skills__group, .contact, .section__title").forE
 // Lien actif dans la nav
 const navObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
-    if (e.isIntersecting) $$(".nav__links a").forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    if (e.isIntersecting) $$(".nav__links a, .hud__lien").forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach(s => navObs.observe(s));
+
+// ---------- Barres latérales HUD : progression + horloge ----------
+const hudProgress = $("#hud-progress"), hudScroll = $("#hud-scroll"), hudHeure = $("#hud-heure");
+function majHud() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+  if (hudProgress) hudProgress.style.height = (p * 100).toFixed(1) + "%";
+  if (hudScroll) hudScroll.textContent = String(Math.round(p * 100)).padStart(3, "0") + "%";
+}
+window.addEventListener("scroll", majHud, { passive: true });
+window.addEventListener("resize", majHud);
+majHud();
+function majHeure() {
+  if (hudHeure) hudHeure.textContent = new Date().toLocaleTimeString("fr-FR", { hour12: false });
+}
+setInterval(majHeure, 1000);
+majHeure();
 
 // ---------- Menu mobile ----------
 const burger = $("#burger"), links = $("#nav-links");
