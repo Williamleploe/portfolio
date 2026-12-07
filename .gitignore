@@ -1,0 +1,12 @@
+# Config locale de l'éditeur / aperçu
+.claude/
+.vscode/
+.idea/
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Netlify CLI
+.netlify/

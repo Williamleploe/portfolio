@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Krommer — Dev & Game Developer</title>
+  <meta name="description" content="Portfolio de William Krommer, étudiant en 3e année Développement chez Ynov. Dev, gaming et projets." />
+  <meta name="theme-color" content="#07060d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2307060d'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='34' fill='%2300f0ff'>WK</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Écran de boot -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+  </div>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#hero" class="nav__logo" aria-label="Accueil">
+      <span class="nav__logo-bracket">[</span>PLOE<span class="nav__logo-bracket">]</span>
+    </a>
+    <nav class="nav__links" id="nav-links">
+      <a href="#about" data-i18n="nav.about">Profil</a>
+      <a href="#projects" data-i18n="nav.projects">Projets</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Changer de langue / Switch language">
+        <span data-lang="fr">FR</span><span class="sep">/</span><span data-lang="en">EN</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__sun" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__tag mono"><span class="blink">●</span> <span data-i18n="hero.status">EN LIGNE — DISPONIBLE POUR UNE ALTERNANCE / UN STAGE</span></p>
+        <h1 class="hero__title glitch" data-text="WILLIAM KROMMER">WILLIAM KROMMER</h1>
+        <p class="hero__subtitle mono">
+          &gt; <span id="typed"></span><span class="caret">_</span>
+        </p>
+        <p class="hero__desc" data-i18n="hero.desc">Étudiant en 3<sup>e</sup> année Développement chez Ynov. Je code des applis, des outils… et des jeux.</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary" data-i18n="hero.cta1">Voir mes projets</a>
+          <a href="#contact" class="btn btn--ghost" data-i18n="hero.cta2">Me contacter</a>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll mono" aria-label="Défiler">SCROLL ▾</a>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="about" class="section">
+      <h2 class="section__title"><span class="section__num">01</span><span data-i18n="about.title">Profil joueur</span></h2>
+      <div class="about">
+        <div class="about__card panel">
+          <div class="about__avatar">
+            <span>WK</span>
+            <div class="about__level mono">LVL <strong>3</strong></div>
+          </div>
+          <ul class="about__stats mono">
+            <li><span data-i18n="about.class">Classe</span><strong data-i18n="about.classValue">Développeur</strong></li>
+            <li><span data-i18n="about.guild">Guilde</span><strong>Ynov Campus</strong></li>
+            <li><span data-i18n="about.year">Année</span><strong data-i18n="about.yearValue">Bachelor 3</strong></li>
+            <li><span data-i18n="about.quest">Quête</span><strong data-i18n="about.questValue">Alternance / Stage</strong></li>
+          </ul>
+          <div class="xp">
+            <div class="xp__label mono"><span>XP</span><span>7 850 / 10 000</span></div>
+            <div class="xp__bar"><div class="xp__fill" style="--w:78.5%"></div></div>
+          </div>
+        </div>
+        <div class="about__text">
+          <p data-i18n="about.p1">Salut, moi c'est William — alias <strong class="neon-c">Ploe</strong>. Je suis en 3<sup>e</sup> année de la filière Développement chez Ynov, et je navigue entre le dev web, le logiciel, le réseau et… le jeu vidéo.</p>
+          <p data-i18n="about.p2">Ce qui me motive : construire des choses qu'on peut toucher et tester. Que ce soit une appli web, un outil en Python, un projet IoT ou un petit jeu en Lua ou en C#, j'aime passer de l'idée au prototype qui tourne.</p>
+          <p data-i18n="about.p3">Je cherche actuellement une <strong class="neon-m">alternance ou un stage</strong> où je pourrai monter en niveau sur des projets concrets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projects" class="section">
+      <h2 class="section__title"><span class="section__num">02</span><span data-i18n="projects.title">Quêtes accomplies</span></h2>
+      <div class="filters" role="tablist">
+        <button class="filter is-active" data-filter="all" data-i18n="projects.all">Tout</button>
+        <button class="filter" data-filter="game" data-i18n="projects.game">Jeux</button>
+        <button class="filter" data-filter="web" data-i18n="projects.web">Web</button>
+        <button class="filter" data-filter="soft" data-i18n="projects.soft">Logiciel & Infra</button>
+      </div>
+      <div class="projects" id="projects-grid"></div>
+      <p class="projects__more">
+        <a href="https://github.com/Williamleploe" target="_blank" rel="noopener" class="link-arrow" data-i18n="projects.more">Tous mes repos sur GitHub →</a>
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section__title"><span class="section__num">03</span><span data-i18n="skills.title">Arbre de compétences</span></h2>
+      <div class="skills">
+        <div class="panel skills__group">
+          <h3 class="mono" data-i18n="skills.lang">// Langages</h3>
+          <div class="skill" style="--lvl:80%"><span>Python</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:75%"><span>JavaScript</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:70%"><span>HTML / CSS</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:65%"><span>C#</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:60%"><span>Java</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:55%"><span>Lua</span><div class="skill__bar"><i></i></div></div>
+          <div class="skill" style="--lvl:50%"><span>C / C++</span><div class="skill__bar"><i></i></div></div>
+        </div>
+        <div class="panel skills__group">
+          <h3 class="mono" data-i18n="skills.tools">// Outils & Infra</h3>
+          <div class="chips">
+            <span class="chip">Git / GitHub</span><span class="chip">Docker</span><span class="chip">Linux</span>
+            <span class="chip" data-i18n="skills.network">Réseau</span><span class="chip">IoT</span><span class="chip">Makefile</span>
+            <span class="chip">VS Code</span><span class="chip">Netlify</span>
+          </div>
+          <h3 class="mono" data-i18n="skills.game">// Game dev</h3>
+          <div class="chips">
+            <span class="chip chip--m">Pygame</span><span class="chip chip--m">Lua</span><span class="chip chip--m">C#</span>
+            <span class="chip chip--m" data-i18n="skills.gameplay">Gameplay</span><span class="chip chip--m" data-i18n="skills.leveldesign">Level design</span>
+          </div>
+          <h3 class="mono" data-i18n="skills.soft">// Soft skills</h3>
+          <div class="chips">
+            <span class="chip chip--y" data-i18n="skills.team">Travail en équipe</span>
+            <span class="chip chip--y" data-i18n="skills.curious">Curiosité</span>
+            <span class="chip chip--y" data-i18n="skills.autonomy">Autonomie</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="section__title"><span class="section__num">04</span><span data-i18n="contact.title">Rejoindre la partie</span></h2>
+      <div class="contact panel">
+        <p class="contact__text" data-i18n="contact.text">Une alternance, un stage, un projet ou juste envie de parler dev & jeux ? Envoie-moi un message.</p>
+        <div class="contact__links">
+          <a href="mailto:williamkrommer@gmail.com" class="btn btn--primary">✉ <span data-i18n="contact.mail">M'écrire</span></a>
+          <a href="https://github.com/Williamleploe" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+          <!-- TODO: remplace par ton URL LinkedIn -->
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+          <!-- TODO: dépose ton CV dans assets/cv.pdf -->
+          <a href="assets/cv.pdf" download class="btn btn--ghost">⬇ <span data-i18n="contact.cv">Télécharger mon CV</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> William Krommer</span>
+    <span class="footer__hint" data-i18n="footer.hint">↑ ↑ ↓ ↓ ← → ← → B A</span>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

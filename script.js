@@ -1,0 +1,313 @@
+/* =========================================================
+   PORTFOLIO — logique
+   - PROJECTS : modifie la liste de tes projets ici
+   - I18N     : tous les textes FR / EN
+   ========================================================= */
+
+// ---------- Tes projets (modifie librement) ----------
+// cat : "game" | "web" | "soft"
+const PROJECTS = [
+  {
+    repo: "ploe-games", cat: "game", icon: "🎮", tags: ["Lua"],
+    title: { fr: "Ploe Games", en: "Ploe Games" },
+    desc: {
+      fr: "Mes jeux développés en Lua : prototypes, mécaniques de gameplay et expérimentations.",
+      en: "My games built in Lua: prototypes, gameplay mechanics and experiments."
+    }
+  },
+  {
+    repo: "PyGame-", cat: "game", icon: "👾", tags: ["Python", "Pygame"],
+    title: { fr: "Jeu Pygame", en: "Pygame Game" },
+    desc: {
+      fr: "Création d'un jeu vidéo en Python avec Pygame : boucle de jeu, sprites et collisions.",
+      en: "A video game made in Python with Pygame: game loop, sprites and collisions."
+    }
+  },
+  {
+    repo: "tpgameprog", cat: "game", icon: "🕹️", tags: ["C#"],
+    title: { fr: "Game Programming", en: "Game Programming" },
+    desc: {
+      fr: "Travaux pratiques de programmation de jeu en C#.",
+      en: "Game programming practical work in C#."
+    }
+  },
+  {
+    repo: "map-ruin", cat: "game", icon: "🗺️", tags: ["Level design"],
+    title: { fr: "Map Ruin", en: "Map Ruin" },
+    desc: {
+      fr: "Conception d'une map en ruines : ambiance, exploration et level design.",
+      en: "Designing a ruined map: atmosphere, exploration and level design."
+    }
+  },
+  {
+    repo: "Festiplan", cat: "web", icon: "🎪", tags: ["Python"],
+    title: { fr: "Festiplan", en: "Festiplan" },
+    desc: {
+      fr: "Application de planification de festivals développée en Python.",
+      en: "A festival planning application built in Python."
+    }
+  },
+  {
+    repo: "Olympique", cat: "web", icon: "🏅", tags: ["JavaScript"],
+    title: { fr: "Olympique", en: "Olympique" },
+    desc: {
+      fr: "Projet web en JavaScript autour des Jeux Olympiques.",
+      en: "A JavaScript web project about the Olympic Games."
+    }
+  },
+  {
+    repo: "Groupie-traker", cat: "web", icon: "🎸", tags: ["Web", "API"],
+    title: { fr: "Groupie Tracker", en: "Groupie Tracker" },
+    desc: {
+      fr: "Site qui récupère et affiche les infos d'artistes et de concerts depuis une API.",
+      en: "A website that fetches and displays artist and concert data from an API."
+    }
+  },
+  {
+    repo: "generateurdemusique", cat: "soft", icon: "🎵", tags: ["C++"],
+    title: { fr: "Générateur de musique", en: "Music Generator" },
+    desc: {
+      fr: "Générateur de musique procédurale écrit en C++.",
+      en: "A procedural music generator written in C++."
+    }
+  },
+  {
+    repo: "Projet_Conteneurisation_B2", cat: "soft", icon: "🐳", tags: ["Docker", "DevOps"],
+    title: { fr: "Conteneurisation", en: "Containerization" },
+    desc: {
+      fr: "Projet de conteneurisation d'applications avec Docker.",
+      en: "Application containerization project with Docker."
+    }
+  },
+  {
+    repo: "Iot-Web", cat: "soft", icon: "📡", tags: ["IoT", "HTML"],
+    title: { fr: "IoT Web", en: "IoT Web" },
+    desc: {
+      fr: "Interface web connectée à un projet IoT / microprocesseur.",
+      en: "A web interface connected to an IoT / microcontroller project."
+    }
+  }
+];
+
+const GITHUB_USER = "Williamleploe";
+
+// ---------- Textes FR / EN ----------
+const I18N = {
+  fr: {
+    "nav.about": "Profil", "nav.projects": "Projets", "nav.skills": "Skills", "nav.contact": "Contact",
+    "hero.status": "EN LIGNE — DISPONIBLE POUR UNE ALTERNANCE / UN STAGE",
+    "hero.desc": "Étudiant en 3<sup>e</sup> année Développement chez Ynov. Je code des applis, des outils… et des jeux.",
+    "hero.cta1": "Voir mes projets", "hero.cta2": "Me contacter",
+    "about.title": "Profil joueur",
+    "about.class": "Classe", "about.classValue": "Développeur",
+    "about.guild": "Guilde", "about.year": "Année", "about.yearValue": "Bachelor 3",
+    "about.quest": "Quête", "about.questValue": "Alternance / Stage",
+    "about.p1": "Salut, moi c'est William — alias <strong class=\"neon-c\">Ploe</strong>. Je suis en 3<sup>e</sup> année de la filière Développement chez Ynov, et je navigue entre le dev web, le logiciel, le réseau et… le jeu vidéo.",
+    "about.p2": "Ce qui me motive : construire des choses qu'on peut toucher et tester. Que ce soit une appli web, un outil en Python, un projet IoT ou un petit jeu en Lua ou en C#, j'aime passer de l'idée au prototype qui tourne.",
+    "about.p3": "Je cherche actuellement une <strong class=\"neon-m\">alternance ou un stage</strong> où je pourrai monter en niveau sur des projets concrets.",
+    "projects.title": "Quêtes accomplies",
+    "projects.all": "Tout", "projects.game": "Jeux", "projects.web": "Web", "projects.soft": "Logiciel & Infra",
+    "projects.more": "Tous mes repos sur GitHub →", "projects.view": "Voir le code →",
+    "cat.game": "Jeu", "cat.web": "Web", "cat.soft": "Logiciel",
+    "skills.title": "Arbre de compétences",
+    "skills.lang": "// Langages", "skills.tools": "// Outils & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
+    "skills.network": "Réseau", "skills.gameplay": "Gameplay", "skills.leveldesign": "Level design",
+    "skills.team": "Travail en équipe", "skills.curious": "Curiosité", "skills.autonomy": "Autonomie",
+    "contact.title": "Rejoindre la partie",
+    "contact.text": "Une alternance, un stage, un projet ou juste envie de parler dev & jeux ? Envoie-moi un message.",
+    "contact.mail": "M'écrire", "contact.cv": "Télécharger mon CV",
+    "footer.hint": "↑ ↑ ↓ ↓ ← → ← → B A",
+    "typed": ["Développeur full-stack en devenir", "Game dev à mes heures", "Python · JS · C# · Lua · Java", "Étudiant B3 @ Ynov"],
+    "konami": "🕹️ CHEAT CODE ACTIVÉ — MODE OVERDRIVE",
+    "boot": ["> INITIALISATION DU SYSTÈME...", "> CHARGEMENT DU PROFIL : WILLIAM_KROMMER", "> MODULES : DEV [OK]  GAMING [OK]  NÉON [OK]", "> CONNEXION ÉTABLIE", "> BIENVENUE, VOYAGEUR."]
+  },
+  en: {
+    "nav.about": "Profile", "nav.projects": "Projects", "nav.skills": "Skills", "nav.contact": "Contact",
+    "hero.status": "ONLINE — OPEN TO WORK-STUDY / INTERNSHIP",
+    "hero.desc": "3<sup>rd</sup>-year Software Development student at Ynov. I build apps, tools… and games.",
+    "hero.cta1": "See my projects", "hero.cta2": "Contact me",
+    "about.title": "Player profile",
+    "about.class": "Class", "about.classValue": "Developer",
+    "about.guild": "Guild", "about.year": "Year", "about.yearValue": "Bachelor 3",
+    "about.quest": "Quest", "about.questValue": "Work-study / Internship",
+    "about.p1": "Hi, I'm William — aka <strong class=\"neon-c\">Ploe</strong>. I'm a 3<sup>rd</sup>-year Software Development student at Ynov, moving between web dev, software, networking and… video games.",
+    "about.p2": "What drives me: building things you can touch and test. Whether it's a web app, a Python tool, an IoT project or a small game in Lua or C#, I love going from idea to working prototype.",
+    "about.p3": "I'm currently looking for a <strong class=\"neon-m\">work-study position or internship</strong> where I can level up on real projects.",
+    "projects.title": "Completed quests",
+    "projects.all": "All", "projects.game": "Games", "projects.web": "Web", "projects.soft": "Software & Infra",
+    "projects.more": "All my repos on GitHub →", "projects.view": "View code →",
+    "cat.game": "Game", "cat.web": "Web", "cat.soft": "Software",
+    "skills.title": "Skill tree",
+    "skills.lang": "// Languages", "skills.tools": "// Tools & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
+    "skills.network": "Networking", "skills.gameplay": "Gameplay", "skills.leveldesign": "Level design",
+    "skills.team": "Teamwork", "skills.curious": "Curiosity", "skills.autonomy": "Autonomy",
+    "contact.title": "Join the party",
+    "contact.text": "A work-study role, an internship, a project or just want to talk dev & games? Send me a message.",
+    "contact.mail": "Email me", "contact.cv": "Download my resume",
+    "footer.hint": "↑ ↑ ↓ ↓ ← → ← → B A",
+    "typed": ["Aspiring full-stack developer", "Game dev in my spare time", "Python · JS · C# · Lua · Java", "B3 student @ Ynov"],
+    "konami": "🕹️ CHEAT CODE ACTIVATED — OVERDRIVE MODE",
+    "boot": ["> SYSTEM INITIALIZING...", "> LOADING PROFILE: WILLIAM_KROMMER", "> MODULES: DEV [OK]  GAMING [OK]  NEON [OK]", "> CONNECTION ESTABLISHED", "> WELCOME, TRAVELER."]
+  }
+};
+
+// ---------- Helpers ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+let lang = store.get("lang") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
+
+// ---------- Projets ----------
+function renderProjects() {
+  const t = I18N[lang];
+  $("#projects-grid").innerHTML = PROJECTS.map(p => `
+    <article class="project reveal" data-cat="${p.cat}">
+      <div class="project__head">
+        <span class="project__cat">${t["cat." + p.cat]}</span>
+        <span class="project__icon" aria-hidden="true">${p.icon}</span>
+      </div>
+      <h3>${p.title[lang]}</h3>
+      <p>${p.desc[lang]}</p>
+      <div class="project__tags">${p.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
+      <a class="project__link" href="https://github.com/${GITHUB_USER}/${p.repo}" target="_blank" rel="noopener">${t["projects.view"]}</a>
+    </article>`).join("");
+  applyFilter(currentFilter);
+  observeReveals();
+  bindTilt();
+}
+
+let currentFilter = "all";
+function applyFilter(f) {
+  currentFilter = f;
+  $$(".filter").forEach(b => b.classList.toggle("is-active", b.dataset.filter === f));
+  $$(".project").forEach(card => card.classList.toggle("is-hidden", f !== "all" && card.dataset.cat !== f));
+}
+$$(".filter").forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+
+// Effet tilt 3D sur les cartes
+function bindTilt() {
+  if (reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
+  $$(".project").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+}
+
+// ---------- Langue ----------
+function setLang(l) {
+  lang = l;
+  store.set("lang", l);
+  document.documentElement.lang = l;
+  const t = I18N[l];
+  $$("[data-i18n]").forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (typeof v === "string") el.innerHTML = v;
+  });
+  $$(".lang-toggle [data-lang]").forEach(s => s.classList.toggle("is-on", s.dataset.lang === l));
+  renderProjects();
+  restartTyping();
+}
+$("#lang-toggle").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
+
+// ---------- Effet machine à écrire ----------
+let typingTimer;
+function restartTyping() {
+  clearTimeout(typingTimer);
+  const el = $("#typed");
+  const words = I18N[lang].typed;
+  if (reduceMotion) { el.textContent = words[0]; return; }
+  let w = 0, i = 0, deleting = false;
+  const tick = () => {
+    const word = words[w];
+    el.textContent = word.slice(0, i);
+    if (!deleting && i < word.length) { i++; typingTimer = setTimeout(tick, 60); }
+    else if (!deleting) { deleting = true; typingTimer = setTimeout(tick, 1600); }
+    else if (i > 0) { i--; typingTimer = setTimeout(tick, 30); }
+    else { deleting = false; w = (w + 1) % words.length; typingTimer = setTimeout(tick, 300); }
+  };
+  tick();
+}
+
+// ---------- Apparition au scroll ----------
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+function observeReveals() { $$(".reveal:not(.is-visible)").forEach(el => io.observe(el)); }
+$$(".about__card, .about__text, .skills__group, .contact, .section__title").forEach(el => el.classList.add("reveal"));
+
+// Lien actif dans la nav
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) $$(".nav__links a").forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach(s => navObs.observe(s));
+
+// ---------- Menu mobile ----------
+const burger = $("#burger"), links = $("#nav-links");
+burger.addEventListener("click", () => {
+  const open = burger.getAttribute("aria-expanded") === "true";
+  burger.setAttribute("aria-expanded", String(!open));
+  links.classList.toggle("is-open", !open);
+});
+$$("#nav-links a").forEach(a => a.addEventListener("click", () => {
+  burger.setAttribute("aria-expanded", "false"); links.classList.remove("is-open");
+}));
+
+// ---------- Halo qui suit la souris ----------
+const glow = $(".cursor-glow");
+window.addEventListener("pointermove", e => {
+  glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
+}, { passive: true });
+
+// ---------- Konami code (easter egg gaming) ----------
+const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+let kIdx = 0;
+window.addEventListener("keydown", e => {
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  kIdx = key === KONAMI[kIdx] ? kIdx + 1 : (key === KONAMI[0] ? 1 : 0);
+  if (kIdx === KONAMI.length) {
+    kIdx = 0;
+    document.body.classList.toggle("overdrive");
+    toast(I18N[lang].konami);
+  }
+});
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("is-on");
+  setTimeout(() => t.classList.remove("is-on"), 3000);
+}
+
+// ---------- Boot screen ----------
+function boot() {
+  const box = $("#boot"), log = $("#boot-log");
+  const seen = (() => { try { return sessionStorage.getItem("booted"); } catch { return null; } })();
+  if (reduceMotion || seen) { box.classList.add("is-done"); return; }
+  document.body.classList.add("is-booting");
+  const lines = I18N[lang].boot;
+  let n = 0;
+  const next = () => {
+    if (n < lines.length) { log.textContent += lines[n++] + "\n"; setTimeout(next, 260); }
+    else setTimeout(() => {
+      box.classList.add("is-done");
+      document.body.classList.remove("is-booting");
+      try { sessionStorage.setItem("booted", "1"); } catch {}
+    }, 400);
+  };
+  next();
+}
+
+// ---------- Init ----------
+$("#year").textContent = new Date().getFullYear();
+setLang(lang);
+boot();
