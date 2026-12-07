@@ -6,9 +6,22 @@
 
 // ---------- Tes projets (modifie librement) ----------
 // cat : "game" | "web" | "soft"
+// featured : true = mis en avant (badge "À la une")
+// demo     : lien vers le site en ligne (bouton "Voir le site")
+// private  : true = dépôt privé, on n'affiche pas le lien vers le code
 const PROJECTS = [
   {
+    repo: "CodeZero", cat: "web", icon: "🤖", tags: ["HTML / CSS", "JavaScript", "Pyodide"],
+    featured: true, private: true, demo: "https://codezero-bk5f.netlify.app",
+    title: { fr: "CodeZéro", en: "CodeZéro" },
+    desc: {
+      fr: "Site ludique pour apprendre à coder depuis zéro (HTML/CSS, JavaScript, Python). Bip le robot explique tout simplement, puis on réussit des missions dans un éditeur intégré : Python tourne dans le navigateur, erreurs traduites en français simple, XP, niveaux et badges.",
+      en: "A playful website to learn coding from scratch (HTML/CSS, JavaScript, Python). Bip the robot explains everything simply, then you complete missions in a built-in editor: Python runs in the browser, errors explained in plain words, XP, levels and badges."
+    }
+  },
+  {
     repo: "Salle-de-jeux", cat: "game", icon: "🕹️", tags: ["JavaScript", "Canvas", "Web Audio"],
+    featured: true,
     title: { fr: "Salle de jeux", en: "Game Room" },
     desc: {
       fr: "Plateforme de 6 mini-jeux originaux jouables dans le navigateur (serpent, casse-briques, mémoire, morpion avec IA minimax…). JS pur, sons générés, records sauvegardés, jouable sur mobile.",
@@ -94,6 +107,7 @@ const I18N = {
     "projects.title": "Quêtes accomplies",
     "projects.all": "Tout", "projects.game": "Jeux", "projects.web": "Web", "projects.soft": "Logiciel & Infra",
     "projects.more": "Tous mes repos sur GitHub →", "projects.view": "Voir le code →",
+    "projects.demo": "Voir le site ↗", "projects.featured": "★ À la une",
     "cat.game": "Jeu", "cat.web": "Web", "cat.soft": "Logiciel",
     "skills.title": "Arbre de compétences",
     "skills.lang": "// Langages", "skills.tools": "// Outils & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
@@ -124,6 +138,7 @@ const I18N = {
     "projects.title": "Completed quests",
     "projects.all": "All", "projects.game": "Games", "projects.web": "Web", "projects.soft": "Software & Infra",
     "projects.more": "All my repos on GitHub →", "projects.view": "View code →",
+    "projects.demo": "Live site ↗", "projects.featured": "★ Featured",
     "cat.game": "Game", "cat.web": "Web", "cat.soft": "Software",
     "skills.title": "Skill tree",
     "skills.lang": "// Languages", "skills.tools": "// Tools & Infra", "skills.game": "// Game dev", "skills.soft": "// Soft skills",
@@ -154,15 +169,19 @@ let lang = store.get("lang") || ((navigator.language || "fr").startsWith("fr") ?
 function renderProjects() {
   const t = I18N[lang];
   $("#projects-grid").innerHTML = PROJECTS.map(p => `
-    <article class="project reveal" data-cat="${p.cat}">
+    <article class="project reveal${p.featured ? " project--featured" : ""}" data-cat="${p.cat}">
       <div class="project__head">
         <span class="project__cat">${t["cat." + p.cat]}</span>
+        ${p.featured ? `<span class="project__badge">${t["projects.featured"]}</span>` : ""}
         <span class="project__icon" aria-hidden="true">${p.icon}</span>
       </div>
       <h3>${p.title[lang]}</h3>
       <p>${p.desc[lang]}</p>
       <div class="project__tags">${p.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
-      <a class="project__link" href="https://github.com/${GITHUB_USER}/${p.repo}" target="_blank" rel="noopener">${t["projects.view"]}</a>
+      <div class="project__links">
+        ${p.demo ? `<a class="project__link project__link--demo" href="${p.demo}" target="_blank" rel="noopener">${t["projects.demo"]}</a>` : ""}
+        ${p.private ? "" : `<a class="project__link" href="https://github.com/${GITHUB_USER}/${p.repo}" target="_blank" rel="noopener">${t["projects.view"]}</a>`}
+      </div>
     </article>`).join("");
   applyFilter(currentFilter);
   observeReveals();

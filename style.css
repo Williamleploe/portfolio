@@ -266,6 +266,16 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--f-mono); font-size: 13px; color: var(--accent); letter-spacing: 1px; align-self: flex-start;
 }
 .project__link:hover { text-shadow: 0 0 8px var(--accent); }
+.project__links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.project__link--demo { color: var(--bg); background: var(--accent); padding: 6px 12px; box-shadow: 0 0 14px var(--accent); }
+.project__link--demo:hover { text-shadow: none; filter: brightness(1.15); }
+/* Projets mis en avant */
+.project--featured { border-color: var(--accent); background: rgba(30, 22, 60, .75); }
+.project--featured::before { transform: scaleX(1); }
+.project__badge {
+  margin-left: auto; font-family: var(--f-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; text-shadow: 0 0 8px var(--accent);
+}
 .projects__more { margin-top: 32px; text-align: center; }
 .link-arrow { font-family: var(--f-mono); color: var(--cyan); letter-spacing: 1px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .link-arrow:hover { text-shadow: var(--glow-c); }
