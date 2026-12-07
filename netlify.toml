@@ -8,13 +8,5 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-[[headers]]
-  for = "/*.css"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/*.js"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+    # Le navigateur revérifie à chaque visite : les mises à jour s'affichent tout de suite
+    Cache-Control = "public, max-age=0, must-revalidate"
