@@ -8,6 +8,14 @@
 // cat : "game" | "web" | "soft"
 const PROJECTS = [
   {
+    repo: "Salle-de-jeux", cat: "game", icon: "🕹️", tags: ["JavaScript", "Canvas", "Web Audio"],
+    title: { fr: "Salle de jeux", en: "Game Room" },
+    desc: {
+      fr: "Plateforme de 6 mini-jeux originaux jouables dans le navigateur (serpent, casse-briques, mémoire, morpion avec IA minimax…). JS pur, sons générés, records sauvegardés, jouable sur mobile.",
+      en: "A platform of 6 original browser mini-games (snake, breakout, memory, tic-tac-toe with minimax AI…). Vanilla JS, generated sounds, saved high scores, mobile-friendly."
+    }
+  },
+  {
     repo: "ploe-games", cat: "game", icon: "🎮", tags: ["Lua"],
     title: { fr: "Ploe Games", en: "Ploe Games" },
     desc: {
@@ -24,19 +32,11 @@ const PROJECTS = [
     }
   },
   {
-    repo: "tpgameprog", cat: "game", icon: "🕹️", tags: ["C#"],
-    title: { fr: "Game Programming", en: "Game Programming" },
+    repo: "tpgameprog", cat: "game", icon: "🏃", tags: ["C#", "3D"],
+    title: { fr: "InfiniteRunner3D", en: "InfiniteRunner3D" },
     desc: {
-      fr: "Travaux pratiques de programmation de jeu en C#.",
-      en: "Game programming practical work in C#."
-    }
-  },
-  {
-    repo: "map-ruin", cat: "game", icon: "🗺️", tags: ["Level design"],
-    title: { fr: "Map Ruin", en: "Map Ruin" },
-    desc: {
-      fr: "Conception d'une map en ruines : ambiance, exploration et level design.",
-      en: "Designing a ruined map: atmosphere, exploration and level design."
+      fr: "Un runner infini en 3D développé en C# : cours, esquive les obstacles et va le plus loin possible.",
+      en: "A 3D endless runner built in C#: run, dodge obstacles and go as far as you can."
     }
   },
   {
@@ -71,22 +71,6 @@ const PROJECTS = [
       en: "A procedural music generator written in C++."
     }
   },
-  {
-    repo: "Projet_Conteneurisation_B2", cat: "soft", icon: "🐳", tags: ["Docker", "DevOps"],
-    title: { fr: "Conteneurisation", en: "Containerization" },
-    desc: {
-      fr: "Projet de conteneurisation d'applications avec Docker.",
-      en: "Application containerization project with Docker."
-    }
-  },
-  {
-    repo: "Iot-Web", cat: "soft", icon: "📡", tags: ["IoT", "HTML"],
-    title: { fr: "IoT Web", en: "IoT Web" },
-    desc: {
-      fr: "Interface web connectée à un projet IoT / microprocesseur.",
-      en: "A web interface connected to an IoT / microcontroller project."
-    }
-  }
 ];
 
 const GITHUB_USER = "Williamleploe";
